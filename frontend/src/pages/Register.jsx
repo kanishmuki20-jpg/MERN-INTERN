@@ -1,8 +1,8 @@
+
 import { useState } from "react";
 import { registerStudent } from "../services/StudentApi";
-import { de } from "zod/locales";
-import { deepPartial } from "zod";
-function Registers() {
+
+function Register() {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -20,83 +20,85 @@ function Registers() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       await registerStudent(form);
       alert("Student registered successfully");
+
+      setForm({
+        name: "",
+        email: "",
+        department: "",
+        age: "",
+        password: "",
+      });
     } catch (error) {
       alert("Failed to register student");
     }
   };
+
   return (
-    <div className="container mt-5">
+    <div className="container mt-5 p-4">
+      <h2 className="mb-4">Student Registration</h2>
+
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
-          <label htmlFor="name" className="form-label">
-            Name
-          </label>
+          <label className="form-label">Name</label>
           <input
             type="text"
             className="form-control"
-            id="name"
             name="name"
             value={form.name}
             onChange={handleChange}
+            required
           />
         </div>
 
         <div className="mb-3">
-          <label htmlFor="email" className="form-label">
-            Email
-          </label>
+          <label className="form-label">Email</label>
           <input
             type="email"
             className="form-control"
-            id="email"
             name="email"
             value={form.email}
             onChange={handleChange}
+            required
           />
         </div>
 
         <div className="mb-3">
-          <label htmlFor="department" className="form-label">
-            Department
-          </label>
+          <label className="form-label">Department</label>
           <input
             type="text"
             className="form-control"
-            id="department"
             name="department"
             value={form.department}
             onChange={handleChange}
+            required
           />
         </div>
 
         <div className="mb-3">
-          <label htmlFor="age" className="form-label">
-            Age
-          </label>
+          <label className="form-label">Age</label>
           <input
             type="number"
             className="form-control"
-            id="age"
             name="age"
             value={form.age}
             onChange={handleChange}
+            required
           />
         </div>
 
         <div className="mb-3">
-          <label htmlFor="password" className="form-label">
-            Password
-          </label>
+          <label className="form-label">Password</label>
           <input
             type="password"
             className="form-control"
-            id="password"
             name="password"
             value={form.password}
             onChange={handleChange}
+            required
           />
         </div>
 
@@ -107,4 +109,5 @@ function Registers() {
     </div>
   );
 }
+
 export default Register;

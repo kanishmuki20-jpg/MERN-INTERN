@@ -9,6 +9,7 @@ const Sidebar = () => {
 
       <Link to="/" className='text-lg font-bold mt-4'>Dashboard</Link>
       <Link to="/login" className='mt-2'>Login</Link>
+      <Link to="/register" className='mt-2'>Register</Link>
       <Link to="/about" className='mt-2'>About</Link>
       <Link to="/student" className='mt-2'>Students</Link>
       <Link to="/ai-chat" className='mt-2 font-semibold text-blue-600'>

@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
 import DashBoard from './pages/DashBoard';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import About from './components/About';
 import Student from './components/Students';
 import Setting from './components/Setting';
@@ -25,6 +26,7 @@ const App = () => {
           <Routes>
             <Route path="/" element={<DashBoard />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
             <Route path="/about" element={<About />} />
             <Route path="/student" element={<Student />} />
             <Route path="/ai-chat" element={<AIChat />} />
