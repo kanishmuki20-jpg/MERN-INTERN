@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "cloudinary": "^2.11.0",
+    "express-rate-limit": "^8.7.5",
+    "sanitize-html": "^2.18.2",
+    "socket.io": "^4.8.4",
+    "winston": "^3.19.0"
+  }
+}
