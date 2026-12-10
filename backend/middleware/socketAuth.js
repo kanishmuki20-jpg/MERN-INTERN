@@ -1,9 +1,16 @@
-import jwt from 'jsonwebtoken';
+
+import jwt from "jsonwebtoken";
 
 const socketAuth = (socket, next) => {
-    const tokenHeader = socket.handshake.headers.cookie||"";
+    const cookie = socket.handshake.headers.cookie || "";
 
-    const token = tokenHeader.split(';').find((item)=> item.trim().startsWith('token='))?.split('=')[1];
+    const cookieToken = cookie
+        .split(";")
+        .find((item) => item.trim().startsWith("token="))
+        ?.split("=")[1];
+
+    const token = socket.handshake.auth?.token || cookieToken;
+
     if (!token) {
         return next(new Error("Authentication error"));
     }

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginStudent } from "../services/StudentApi";
+import socket from "../services/socket";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -17,6 +18,10 @@ function Login() {
                 email,
                 password
             });
+
+            // Socket authentication
+            socket.auth = { token: response.token };
+            socket.connect();
 
             alert(response.message);
 
