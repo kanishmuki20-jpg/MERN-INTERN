@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/students";
+const API_URL = "https://mern-intern-1-4fw7.onrender.com/api/students";
 
 export const getStudents = async () => {
   const response = await axios.get(API_URL);
@@ -38,7 +38,7 @@ export const getProfile = async () => {
   });
   return response.data;
 }
-const AI_URL = 'http://localhost:5000/api/ai';
+const AI_URL = 'https://mern-intern-1-4fw7.onrender.com/api/ai';
 
 export const askAI = async (question) => {
     const response = await axios.post(`${AI_URL}/ask`, { question }, { withCredentials: true });
