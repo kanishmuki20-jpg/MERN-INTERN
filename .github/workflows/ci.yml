@@ -1,22 +1,14 @@
 
-name: MERN INTERN CI
-
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
-jobs:
-  frontend-build:
-    name: Frontend Build
+  # Backend tests
+  backend-test:
+    name: Backend Tests
     runs-on: ubuntu-latest
+
+    needs: frontend-build
 
     defaults:
       run:
-        working-directory: frontend
+        working-directory: backend
 
     steps:
       - name: Get project code
@@ -27,13 +19,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: backend/package-lock.json
 
-      - name: Install frontend packages
+      - name: Install backend packages
         run: npm ci
 
-      - name: Build frontend
-        run: npm run build
+      - name: Run backend tests
+        run: npm test
         env:
-          VITE_API_URL: https://mern-intern-1-4fw7.onrender.com
-          VITE_SOCKET_URL: https://mern-intern-1-4fw7.onrender.com
+          MONGO_URL: ${{ secrets.MONGO_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NODE_ENV: test
