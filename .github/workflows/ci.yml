@@ -11,7 +11,7 @@ on:
 
 jobs:
 
-  # 1. Frontend build
+  # 1. Frontend Build
   frontend-build:
     name: Frontend Build
     runs-on: ubuntu-latest
@@ -40,7 +40,7 @@ jobs:
           VITE_API_URL: https://mern-intern-1-4fw7.onrender.com
           VITE_SOCKET_URL: https://mern-intern-1-4fw7.onrender.com
 
-  # 2. Backend tests
+  # 2. Backend Tests
   backend-test:
     name: Backend Tests
     runs-on: ubuntu-latest
@@ -58,7 +58,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
@@ -70,4 +70,5 @@ jobs:
         env:
           MONGO_URL: ${{ secrets.MONGO_URL }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NODE_ENV: test
