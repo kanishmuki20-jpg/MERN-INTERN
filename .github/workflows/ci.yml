@@ -1,4 +1,5 @@
-name: PulseWorks AI CI
+
+name: MERN INTERN CI
 
 on:
   push:
@@ -9,14 +10,13 @@ on:
       - main
 
 jobs:
-  # 1. Frontend build
   frontend-build:
     name: Frontend Build
     runs-on: ubuntu-latest
 
     defaults:
       run:
-        working-directory: client
+        working-directory: frontend
 
     steps:
       - name: Get project code
@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: client/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install frontend packages
         run: npm ci
@@ -35,5 +35,5 @@ jobs:
       - name: Build frontend
         run: npm run build
         env:
-          VITE_API_URL: https://pulseworks-ai.onrender.com
-          VITE_SOCKET_URL: https://pulseworks-ai.onrender.com
+          VITE_API_URL: https://mern-intern-1-4fw7.onrender.com
+          VITE_SOCKET_URL: https://mern-intern-1-4fw7.onrender.com
