@@ -17,7 +17,6 @@ export const clearTestDB = async () => {
 };
 
 export const closeTestDB = async () => {
-    await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
 
     console.log("Test database disconnected");
