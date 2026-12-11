@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export const connectTestDB = async () => {
-    await mongoose.connect(process.env.MONGO_TEST_URI);
+    await mongoose.connect(process.env.MONGO_URL);
     console.log("Test database connected");
 };
 
